@@ -78,7 +78,7 @@ void *ConnectToServer(void *arg) {
   memcpy(&answer, response, sizeof(uint64_t));
 
   pthread_mutex_lock(args->mutex);
-  *(args->total_result) = MultModulo(*(args->total_result), answer, args->mod); // Используем функцию из библиотеки
+  *(args->total_result) = MultModulo(*(args->total_result), answer, args->mod);
   pthread_mutex_unlock(args->mutex);
 
   close(sck);

@@ -11,7 +11,6 @@ client: client.c $(OBJS)
 server: server.c $(OBJS)
 	$(CC) $(CFLAGS) -o server server.c $(OBJS)
 
-# Правило сборки объектного файла библиотеки
 common.o: common.c common.h
 	$(CC) $(CFLAGS) -c common.c
 

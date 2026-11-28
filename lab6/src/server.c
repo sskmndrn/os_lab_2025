@@ -23,7 +23,7 @@ struct FactorialArgs {
 uint64_t Factorial(const struct FactorialArgs *args) {
   uint64_t ans = 1;
   for (uint64_t i = args->begin; i <= args->end; i++) {
-    ans = MultModulo(ans, i, args->mod); // Используем функцию из библиотеки
+    ans = MultModulo(ans, i, args->mod); 
   }
   return ans;
 }
