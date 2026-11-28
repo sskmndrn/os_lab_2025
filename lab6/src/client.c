@@ -13,7 +13,7 @@
 #include <pthread.h>
 #include <arpa/inet.h>
 
-#include "common.h" // <--- ПОДКЛЮЧАЕМ НАШУ БИБЛИОТЕКУ
+#include "common.h"
 
 struct Server {
   char ip[255];
@@ -86,7 +86,7 @@ void *ConnectToServer(void *arg) {
 }
 
 int main(int argc, char **argv) {
-  uint64_t k = 0; // Исправлено с -1 на 0
+  uint64_t k = 0; 
   uint64_t mod = 0;
   char servers[255] = {'\0'}; 
 
@@ -145,11 +145,11 @@ int main(int argc, char **argv) {
   uint64_t remainder = total_numbers % servers_num;
   uint64_t current_start = 1;
 
-  for (unsigned int i = 0; i < servers_num; i++) { // Исправлено int на unsigned int
+  for (unsigned int i = 0; i < servers_num; i++) { 
     args[i].server = to[i];
     args[i].begin = current_start;
     
-    uint64_t count = numbers_per_server + ((uint64_t)i < remainder ? 1 : 0); // Приведение типов
+    uint64_t count = numbers_per_server + ((uint64_t)i < remainder ? 1 : 0); 
     args[i].end = current_start + count - 1;
     
     if (args[i].begin > args[i].end) {
@@ -164,7 +164,7 @@ int main(int argc, char **argv) {
     if (pthread_create(&threads[i], NULL, ConnectToServer, (void *)&args[i]) != 0) return 1;
   }
 
-  for (unsigned int i = 0; i < servers_num; i++) { // Исправлено int на unsigned int
+  for (unsigned int i = 0; i < servers_num; i++) { 
     pthread_join(threads[i], NULL);
   }
 

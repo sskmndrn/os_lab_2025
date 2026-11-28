@@ -12,7 +12,7 @@
 #include <sys/types.h>
 #include <pthread.h>
 
-#include "common.h" // <--- ПОДКЛЮЧАЕМ НАШУ БИБЛИОТЕКУ
+#include "common.h"
 
 struct FactorialArgs {
   uint64_t begin;
@@ -82,7 +82,7 @@ int main(int argc, char **argv) {
     if (client_fd < 0) continue;
 
     while (true) {
-      int buffer_size = sizeof(uint64_t) * 3; // Исправлено unsigned int на int
+      int buffer_size = sizeof(uint64_t) * 3; 
       char from_client[buffer_size];
       int read = recv(client_fd, from_client, buffer_size, 0);
 
@@ -106,7 +106,7 @@ int main(int argc, char **argv) {
       uint64_t remainder = total_numbers % tnum;
       uint64_t current_start = begin;
 
-      for (int i = 0; i < tnum; i++) { // Исправлено uint32_t на int
+      for (int i = 0; i < tnum; i++) { 
         args[i].begin = current_start;
         uint64_t count = numbers_per_thread + ((uint64_t)i < remainder ? 1 : 0);
         args[i].end = current_start + count - 1;
@@ -122,7 +122,7 @@ int main(int argc, char **argv) {
       }
 
       uint64_t total = 1;
-      for (int i = 0; i < tnum; i++) { // Исправлено uint32_t на int
+      for (int i = 0; i < tnum; i++) {
         uint64_t result = 0;
         pthread_join(threads[i], (void **)&result);
         total = MultModulo(total, result, mod);
